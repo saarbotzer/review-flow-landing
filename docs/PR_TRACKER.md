@@ -199,11 +199,12 @@ See [REVIEW_FLOW_NOTES_GUIDE.md](./REVIEW_FLOW_NOTES_GUIDE.md) for detailed exam
 ---
 
 ### 4. Simple Bug Fix - Targeted Changes
-**Status**: 🔴 Not Started
+**Status**: 🟢 Completed
 **Priority**: MEDIUM
 **Branch**: `demo/simple-bugfix`
+**PR**: [#4](https://github.com/saarbotzer/review-flow-landing/pull/4)
 **Scenario**: Bug Fix PR - Targeted Changes
-**File Count Target**: 3-7 files
+**File Count**: 3 files
 
 **Description**: Focused bug fix showing the extension works well for small PRs too.
 
