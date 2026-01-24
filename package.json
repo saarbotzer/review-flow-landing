@@ -1,0 +1,19 @@
+{
+  "name": "review-flow-landing",
+  "version": "1.0.0",
+  "description": "Landing page and demo for Review Flow extension",
+  "private": true,
+  "scripts": {
+    "demo:frontend": "cd demo-app/frontend && npm start",
+    "demo:backend": "cd demo-app/backend && npm start",
+    "demo:install": "cd demo-app/frontend && npm install && cd ../backend && npm install"
+  },
+  "keywords": [
+    "github",
+    "chrome-extension",
+    "code-review",
+    "pull-request"
+  ],
+  "author": "",
+  "license": "MIT"
+}
