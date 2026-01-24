@@ -1,0 +1,90 @@
+<details>
+<summary>[REVIEW_FLOW] Review Flow Organization (click to expand)</summary>
+
+```json
+{
+  "groups": [
+    {
+      "id": "group-1737740000000-docs",
+      "name": "📖 Start Here - Documentation",
+      "note": "**Read this first** to understand the notification system\n\n**Covers**:\n- Feature overview and architecture\n- Frontend usage examples with code\n- Backend API endpoints\n- Future enhancement ideas\n\n💡 This gives context for reviewing the implementation",
+      "fileIds": [
+        "demo-app/docs/NOTIFICATIONS.md"
+      ],
+      "collapsed": false
+    },
+    {
+      "id": "group-1737740000001-ui",
+      "name": "🎨 Frontend UI Components",
+      "note": "**Toast notification components**\n\n`Notification`: Individual toast with 4 types\n- Props: type, message, title, onClose\n- Auto-dismiss via parent\n- Close button with × icon\n\n`NotificationContainer`: Manages multiple toasts\n- Renders stacked notifications\n- Uses `useNotifications` hook\n\n**Review**: Component structure and props",
+      "fileIds": [
+        "demo-app/frontend/src/components/Notification.tsx",
+        "demo-app/frontend/src/components/NotificationContainer.tsx"
+      ],
+      "collapsed": false
+    },
+    {
+      "id": "group-1737740000002-state",
+      "name": "🔐 Frontend State Management",
+      "note": "**React Context for notification state**\n\n**Key features**:\n- `NotificationProvider` with Context API\n- `useNotifications` hook for components\n- `addNotification()` with auto-generated IDs\n- `removeNotification()` for manual/auto dismiss\n- Auto-cleanup with `setTimeout`\n\n⚠️ **Note**: Duration defaults to 5000ms, can be customized",
+      "fileIds": [
+        "demo-app/frontend/src/hooks/useNotifications.tsx"
+      ],
+      "collapsed": false
+    },
+    {
+      "id": "group-1737740000003-frontend-api",
+      "name": "🌐 Frontend API Service",
+      "note": "**Client service for server notifications**\n\nDifferent from toast notifications - these are **persistent** and stored on server.\n\n**Methods**:\n- `getNotifications(userId)` - fetch user's notifications\n- `markAsRead(id)` - mark single as read\n- `markAllAsRead(userId)` - bulk operation\n- `deleteNotification(id)` - remove notification\n\n🔍 Compare with backend `NotificationService`",
+      "fileIds": [
+        "demo-app/frontend/src/services/notificationService.ts"
+      ],
+      "collapsed": false
+    },
+    {
+      "id": "group-1737740000004-styles",
+      "name": "🎨 Styling & Animations",
+      "note": "🟢 **CSS styling** - quick review\n\n**Features**:\n- Fixed positioning (top-right corner)\n- Type-specific colors (green/red/orange/blue)\n- `slideIn` animation for entrance\n- Responsive with `max-width: 400px`\n- z-index for proper layering\n\n**Visual states**: success, error, warning, info",
+      "fileIds": [
+        "demo-app/frontend/src/styles/notifications.css"
+      ],
+      "collapsed": false
+    },
+    {
+      "id": "group-1737740000005-backend-model",
+      "name": "📦 Backend Model",
+      "note": "**Data structure for server notifications**\n\n**Notification interface**:\n- `id`, `userId`, `type`, `title`, `message`\n- `read` boolean for tracking\n- `createdAt`, `updatedAt` timestamps\n\n**DTOs**: `CreateNotificationDTO`, `UpdateNotificationDTO`\n\n🔍 Notice similarities with frontend types",
+      "fileIds": [
+        "demo-app/backend/src/models/Notification.ts"
+      ],
+      "collapsed": false
+    },
+    {
+      "id": "group-1737740000006-backend-logic",
+      "name": "⚙️ Backend Service & Controller",
+      "note": "**Server-side notification management**\n\n`NotificationService` - Business logic:\n- In-memory storage (array)\n- CRUD operations\n- `markAllAsRead()` bulk operation\n- `getUnreadCount()` for badges\n\n`NotificationController` - HTTP handlers:\n- RESTful endpoints\n- Error handling with `sendSuccess`/`sendError`\n- Proper status codes (404, 204, etc.)\n\n**Review**: Logic flow and error handling",
+      "fileIds": [
+        "demo-app/backend/src/services/notificationService.ts",
+        "demo-app/backend/src/controllers/notificationController.ts"
+      ],
+      "collapsed": false
+    },
+    {
+      "id": "group-1737740000007-tests",
+      "name": "✅ Tests",
+      "note": "🟢 **Test coverage for notifications**\n\n**Frontend tests** (`Notification.test.tsx`):\n- Component rendering\n- All 4 types display correctly\n- Close button functionality\n- Props handling\n\n**Backend tests** (`notificationService.test.ts`):\n- CRUD operations\n- Mark as read (single & bulk)\n- Unread count accuracy\n- Delete functionality\n\n**Status**: All tests passing ✓",
+      "fileIds": [
+        "demo-app/frontend/tests/components/Notification.test.tsx",
+        "demo-app/backend/tests/services/notificationService.test.ts"
+      ],
+      "collapsed": false
+    }
+  ],
+  "ungroupedOrder": [],
+  "version": 1,
+  "timestamp": "2026-01-24T18:00:00.000Z"
+}
+```
+
+_Generated by Review Flow Chrome Extension. Copy and paste this comment to share file organization with your team._
+</details>
