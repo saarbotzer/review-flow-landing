@@ -53,11 +53,12 @@ This document tracks all demo PRs created for showcasing the Review Flow extensi
 ---
 
 ### 2. Large Refactor - Widespread Changes
-**Status**: 🔴 Not Started
+**Status**: 🟢 Completed
 **Priority**: HIGH
 **Branch**: `demo/large-refactor`
+**PR**: [#2](https://github.com/saarbotzer/review-flow-landing/pull/2)
 **Scenario**: Refactoring PR - Widespread Changes
-**File Count Target**: 20-30 files
+**File Count**: 18 files (505+ lines changed)
 
 **Description**: Rename a major concept across the entire codebase.
 
