@@ -7,7 +7,7 @@
     {
       "id": "group-1737739200000-ui",
       "name": "📱 UI Components",
-      "note": "Start here to understand the user-facing authentication components. Review the LoginPage form validation and the ProtectedRoute guard pattern.",
+      "note": "**Start here** - User-facing authentication components\n\n**Review focus**:\n- LoginPage form validation (email format, password length)\n- ProtectedRoute guard pattern\n- Error state handling",
       "fileIds": [
         "demo-app/frontend/src/pages/LoginPage.tsx",
         "demo-app/frontend/src/components/ProtectedRoute.tsx"
@@ -16,8 +16,8 @@
     },
     {
       "id": "group-1737739200001-frontend-auth",
-      "name": "🔐 Frontend Auth Logic",
-      "note": "Review how authentication state is managed using React Context and how the authService communicates with the backend API. Note the token storage in localStorage.",
+      "name": "🔐 Frontend Auth State",
+      "note": "Authentication state management using React Context\n\n**Key points**:\n- `useAuth` hook manages login/logout state\n- `authService` handles API calls\n- Token stored in `localStorage`\n\n💡 See how LoginPage uses this hook",
       "fileIds": [
         "demo-app/frontend/src/hooks/useAuth.tsx",
         "demo-app/frontend/src/services/authService.ts"
@@ -27,7 +27,7 @@
     {
       "id": "group-1737739200002-backend-api",
       "name": "🌐 Backend API",
-      "note": "Review the backend implementation. The authController handles HTTP requests, authService contains business logic, and jwt.ts manages token generation. Note: This is a simplified JWT implementation for demo purposes only.",
+      "note": "Server-side authentication implementation\n\n**Flow**: Controller → Service → JWT Utils\n\n⚠️ **Security Note**: Simplified JWT for demo only. Production needs:\n- `jsonwebtoken` library\n- Password hashing (bcrypt/argon2)\n- Token expiration\n- Refresh tokens",
       "fileIds": [
         "demo-app/backend/src/controllers/authController.ts",
         "demo-app/backend/src/services/authService.ts",
@@ -37,8 +37,8 @@
     },
     {
       "id": "group-1737739200003-middleware",
-      "name": "🛡️ Middleware",
-      "note": "The auth middleware protects routes by verifying JWT tokens from the Authorization header. Used to secure endpoints that require authentication.",
+      "name": "🛡️ Auth Middleware",
+      "note": "Route protection via JWT verification\n\n**Usage**: Protects endpoints requiring authentication\n\n**Checks**:\n1. Authorization header present\n2. Token format valid (`Bearer <token>`)\n3. Token signature verified",
       "fileIds": [
         "demo-app/backend/src/middleware/auth.ts"
       ],
@@ -47,7 +47,7 @@
     {
       "id": "group-1737739200004-tests",
       "name": "✅ Tests",
-      "note": "Test coverage includes frontend form validation, error handling, and backend authentication logic. All tests should pass before merging.",
+      "note": "🟢 **Test Coverage**:\n- LoginPage validation (empty fields, invalid email, short password)\n- authService login flow (valid/invalid credentials)\n- Token verification\n\nAll tests should pass before merging",
       "fileIds": [
         "demo-app/frontend/tests/components/LoginPage.test.tsx",
         "demo-app/backend/tests/services/authService.test.ts"
@@ -57,7 +57,7 @@
     {
       "id": "group-1737739200005-docs",
       "name": "📖 Documentation",
-      "note": "Complete authentication flow documentation including security considerations and production checklist. READ THIS to understand the limitations of this demo implementation.",
+      "note": "📚 **Complete auth flow documentation**\n\nIncludes:\n- Authentication flow diagram\n- API endpoint documentation\n- Security considerations\n- Production checklist\n\n**READ THIS** to understand demo limitations",
       "fileIds": [
         "demo-app/docs/AUTHENTICATION.md"
       ],
@@ -66,7 +66,7 @@
   ],
   "ungroupedOrder": [],
   "version": 1,
-  "timestamp": "2026-01-24T17:20:00.000Z"
+  "timestamp": "2026-01-24T17:30:00.000Z"
 }
 ```
 

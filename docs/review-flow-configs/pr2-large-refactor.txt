@@ -5,30 +5,19 @@
 {
   "groups": [
     {
-      "id": "group-1737739300000-renames",
-      "name": "🔄 File Renames",
-      "note": "Start here to see what files were renamed. All 'User' references have been changed to 'Account' throughout these files. Use search to verify completeness.",
+      "id": "group-1737739300001-backend-core",
+      "name": "📦 Backend Core (Models & Services)",
+      "note": "🔄 **Renamed**: `userService.ts` → `accountService.ts`\n\n**Changes**:\n- New `Account.ts` model with DTOs\n- `UserService` → `AccountService` class\n- All methods renamed: `getUsers()` → `getAccounts()`, etc.\n- Added `updateAccount()` and `deleteAccount()` methods\n\n🔍 **Review**: Check all `User` references changed to `Account`",
       "fileIds": [
-        "demo-app/backend/src/services/accountService.ts",
-        "demo-app/backend/src/controllers/accountController.ts",
-        "demo-app/frontend/src/services/accountService.ts",
-        "demo-app/backend/tests/services/accountService.test.ts"
+        "demo-app/backend/src/models/Account.ts",
+        "demo-app/backend/src/services/accountService.ts"
       ],
       "collapsed": false
     },
     {
-      "id": "group-1737739300001-models",
-      "name": "📦 Backend Models",
-      "note": "New Account model with interfaces for Account, CreateAccountDTO, and UpdateAccountDTO. Compare with old User model structure.",
-      "fileIds": [
-        "demo-app/backend/src/models/Account.ts"
-      ],
-      "collapsed": false
-    },
-    {
-      "id": "group-1737739300002-api",
-      "name": "🌐 Backend API Layer",
-      "note": "Review the updated controller with full CRUD operations and the new routes file with auth-protected endpoints.",
+      "id": "group-1737739300002-backend-api",
+      "name": "🌐 Backend API (Controllers & Routes)",
+      "note": "🔄 **Renamed**: `userController.ts` → `accountController.ts`\n\n**New files**:\n- `accountRoutes.ts` with auth-protected endpoints\n\n🔴 **BREAKING CHANGE**: API endpoints changed\n- `/api/users` → `/api/accounts`\n- All CRUD operations updated",
       "fileIds": [
         "demo-app/backend/src/controllers/accountController.ts",
         "demo-app/backend/src/routes/accountRoutes.ts"
@@ -37,8 +26,8 @@
     },
     {
       "id": "group-1737739300003-backend-utils",
-      "name": "🛠️ Backend Utilities",
-      "note": "New validation utilities for account data including email validation, required field checks, and data sanitization.",
+      "name": "🛠️ Backend Validation",
+      "note": "**New utility**: Account data validation\n\n**Features**:\n- Email format validation\n- Required field checks\n- Data sanitization (trim, lowercase)\n- Length constraints\n\n✅ Comprehensive test coverage included",
       "fileIds": [
         "demo-app/backend/src/utils/accountValidation.ts"
       ],
@@ -46,27 +35,19 @@
     },
     {
       "id": "group-1737739300004-frontend-ui",
-      "name": "📱 Frontend Pages & Components",
-      "note": "New AccountsPage displays account list and AccountCard is a reusable component for showing account details.",
+      "name": "📱 Frontend UI Components",
+      "note": "**New components** for account management\n\n**Files**:\n- `AccountsPage`: Displays account list with grid layout\n- `AccountCard`: Reusable card component for account details\n\n**Note**: Uses the `useFetch` hook and `accountService`",
       "fileIds": [
         "demo-app/frontend/src/pages/AccountsPage.tsx",
-        "demo-app/frontend/src/components/AccountCard.tsx"
-      ],
-      "collapsed": false
-    },
-    {
-      "id": "group-1737739300005-styles",
-      "name": "🎨 Frontend Styles",
-      "note": "CSS for the accounts grid layout and account card styling with hover effects.",
-      "fileIds": [
+        "demo-app/frontend/src/components/AccountCard.tsx",
         "demo-app/frontend/src/styles/accounts.css"
       ],
       "collapsed": false
     },
     {
-      "id": "group-1737739300006-frontend-utils",
-      "name": "🔧 Frontend Services & Utils",
-      "note": "Updated service with new API endpoints and utility helpers for account operations like filtering, sorting, and display.",
+      "id": "group-1737739300005-frontend-services",
+      "name": "🔧 Frontend Services & Helpers",
+      "note": "🔄 **Renamed**: `userService.ts` → `accountService.ts`\n\n**Changes**:\n- All API endpoints updated: `/users` → `/accounts`\n- `UserService` → `AccountService`\n- Method renames: `getUsers()` → `getAccounts()`, etc.\n\n**New helpers** in `accountHelpers.ts`:\n- `getAccountDisplayName()`\n- `getAccountInitials()`\n- `filterAccountsByEmail()`\n- `sortAccountsByName()`",
       "fileIds": [
         "demo-app/frontend/src/services/accountService.ts",
         "demo-app/frontend/src/utils/accountHelpers.ts"
@@ -74,9 +55,9 @@
       "collapsed": false
     },
     {
-      "id": "group-1737739300007-tests",
+      "id": "group-1737739300006-tests",
       "name": "✅ Tests",
-      "note": "Comprehensive test coverage for accountService, accountValidation, and accountHelpers. All tests updated to use Account terminology.",
+      "note": "🔄 **Renamed**: `userService.test.ts` → `accountService.test.ts`\n\n🟢 **All tests updated** with Account terminology:\n- Backend service tests (CRUD operations)\n- Validation tests (email, required fields, sanitization)\n- Frontend helper tests (display, filter, sort)\n\n**Coverage**: 3 test files, all passing",
       "fileIds": [
         "demo-app/backend/tests/services/accountService.test.ts",
         "demo-app/backend/tests/utils/accountValidation.test.ts",
@@ -85,9 +66,9 @@
       "collapsed": false
     },
     {
-      "id": "group-1737739300008-docs",
+      "id": "group-1737739300007-docs",
       "name": "📖 Documentation",
-      "note": "API documentation updated to reflect new /api/accounts endpoints. Check for any missed User references.",
+      "note": "📚 **Updated**: API documentation\n\n**Changes**:\n- All `/users` endpoints → `/accounts`\n- Request/response examples updated\n- Error messages updated\n\n🔍 Use GitHub search to verify no missed `User` references",
       "fileIds": [
         "demo-app/docs/API.md"
       ],
@@ -96,7 +77,7 @@
   ],
   "ungroupedOrder": [],
   "version": 1,
-  "timestamp": "2026-01-24T17:21:40.000Z"
+  "timestamp": "2026-01-24T17:35:00.000Z"
 }
 ```
 
