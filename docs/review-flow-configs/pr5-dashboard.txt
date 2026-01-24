@@ -1,0 +1,103 @@
+<details>
+<summary>[REVIEW_FLOW] Review Flow Organization (click to expand)</summary>
+
+```json
+{
+  "groups": [
+    {
+      "id": "group-1737742000000-docs",
+      "name": "📖 1. START HERE - Architecture Guide",
+      "note": "🔵 **READ THIS FIRST** - Complete system design\n\n**This document explains**:\n- Overall architecture (diagrams)\n- Data flow from client to cache\n- Component relationships\n- Caching strategy and TTL\n- Future enhancement plans\n\n💡 Understanding this makes reviewing the code much easier!\n\n**Time**: ~10 minutes to read",
+      "fileIds": [
+        "demo-app/docs/DASHBOARD_ARCHITECTURE.md"
+      ],
+      "collapsed": false
+    },
+    {
+      "id": "group-1737742000001-infrastructure",
+      "name": "⚙️ 2. Infrastructure Layer",
+      "note": "🟣 **Review second** - Foundation components\n\n**CacheManager** (`cache.ts`):\n- TTL-based in-memory cache\n- Auto-expiration with timestamps\n- Cache stats tracking\n- Global singleton instance\n\n**WebSocketManager** (`websocket.ts`):\n- Connection management\n- Message broadcasting\n- Queue for future integration\n\n**Why first?** Everything else depends on these",
+      "fileIds": [
+        "demo-app/backend/src/utils/cache.ts",
+        "demo-app/backend/src/utils/websocket.ts"
+      ],
+      "collapsed": false
+    },
+    {
+      "id": "group-1737742000002-backend-services",
+      "name": "📦 3. Backend Services",
+      "note": "**Business logic layer** - Builds on infrastructure\n\n`AnalyticsService`:\n- Uses `globalCache` for data caching\n- Generates time series data\n- Methods for overview, user growth, revenue\n- Configurable TTL per data type\n\n**Key methods**:\n- `getOverview()` - 1 min cache\n- `getTimeSeries()` - 2 min cache\n- `getUserGrowth()` - 7 days of hourly data\n- `getRevenueData()` - 30 days of hourly data\n\n🔍 Notice how it checks cache before generating data",
+      "fileIds": [
+        "demo-app/backend/src/services/analyticsService.ts"
+      ],
+      "collapsed": false
+    },
+    {
+      "id": "group-1737742000003-backend-api",
+      "name": "🌐 4. Backend API Controller",
+      "note": "**HTTP layer** - Uses AnalyticsService\n\n`AnalyticsController` endpoints:\n- `GET /api/analytics/overview`\n- `GET /api/analytics/timeseries/users`\n- `GET /api/analytics/timeseries/revenue`\n- `POST /api/analytics/refresh` - Clear cache\n- `GET /api/analytics/cache/stats` - Cache metrics\n\n**Error handling**: Uses `sendSuccess`/`sendError` helpers\n\n**Review**: Verify proper error responses (404, 500)",
+      "fileIds": [
+        "demo-app/backend/src/controllers/analyticsController.ts"
+      ],
+      "collapsed": false
+    },
+    {
+      "id": "group-1737742000004-frontend-service",
+      "name": "🌐 5. Frontend API Service",
+      "note": "**API client** - Calls backend endpoints\n\n`DashboardService` methods:\n- `getStats()` → `/api/analytics/overview`\n- `getUserGrowth()` → `/api/analytics/timeseries/users`\n- `getRevenue()` → `/api/analytics/timeseries/revenue`\n- `refreshCache()` → POST to refresh\n\n**Uses** `apiService` base class for HTTP calls\n\n🔗 Maps directly to backend controller methods",
+      "fileIds": [
+        "demo-app/frontend/src/services/dashboardService.ts"
+      ],
+      "collapsed": false
+    },
+    {
+      "id": "group-1737742000005-frontend-hooks",
+      "name": "🔐 6. Frontend Hooks (State Management)",
+      "note": "**React hooks** - Use dashboardService\n\n`useDashboard`:\n- Manages stats + time series state\n- **Parallel fetching** with `Promise.all`\n- Error handling and loading states\n- `refresh()` method for manual reload\n\n`useRealtime`:\n- Simulates WebSocket updates\n- 5-second interval polling\n- Cleanup on unmount\n- Enable/disable toggle\n\n**Review**: State management patterns and cleanup",
+      "fileIds": [
+        "demo-app/frontend/src/hooks/useDashboard.ts",
+        "demo-app/frontend/src/hooks/useRealtime.ts"
+      ],
+      "collapsed": false
+    },
+    {
+      "id": "group-1737742000006-frontend-components",
+      "name": "📊 7. Frontend UI Components",
+      "note": "**Visual components** - Use hooks for data\n\n`DashboardPage`:\n- Main container with `useDashboard` hook\n- Grid layout for stats and charts\n- Loading/error states\n\n`StatsCard`:\n- Metric display with trend indicators\n- Color-coded: green (↑), red (↓), gray (→)\n- Props: title, value, trend, subtitle\n\n`TimeSeriesChart`:\n- SVG-based (no Chart.js dependency)\n- Auto-scaling based on data range\n- Lightweight visualization\n\n`MetricCard`:\n- Formatted values (currency, %, number)\n- Change percentage display\n- Positive/negative styling",
+      "fileIds": [
+        "demo-app/frontend/src/pages/DashboardPage.tsx",
+        "demo-app/frontend/src/components/dashboard/StatsCard.tsx",
+        "demo-app/frontend/src/components/dashboard/TimeSeriesChart.tsx",
+        "demo-app/frontend/src/components/dashboard/MetricCard.tsx"
+      ],
+      "collapsed": false
+    },
+    {
+      "id": "group-1737742000007-tests",
+      "name": "✅ 8. Tests",
+      "note": "🟢 **Test coverage** for critical paths\n\n**Frontend** (`StatsCard.test.tsx`):\n- Rendering with different trends\n- Color application (green/red/gray)\n- String vs number values\n- Subtitle display\n\n**Backend - Cache** (`cache.test.ts`):\n- TTL expiration behavior\n- Get/set/delete/clear operations\n- Cache statistics\n- Custom TTL\n\n**Backend - Analytics** (`analyticsService.test.ts`):\n- Data structure validation\n- Caching behavior (same data returned)\n- Time series length (168 hours, 720 hours)\n\n**All passing** ✓",
+      "fileIds": [
+        "demo-app/frontend/tests/components/dashboard/StatsCard.test.tsx",
+        "demo-app/backend/tests/utils/cache.test.ts",
+        "demo-app/backend/tests/services/analyticsService.test.ts"
+      ],
+      "collapsed": false
+    },
+    {
+      "id": "group-1737742000008-styles",
+      "name": "🎨 9. Styling",
+      "note": "🟢 **CSS** - Quick review\n\n**Features**:\n- Responsive grid layouts\n- Stats card styling with shadows\n- Chart container sizing\n- Metric card borders and colors\n- Positive/negative change colors\n\n**Layout**:\n- `stats-grid`: Auto-fit minmax(250px, 1fr)\n- `charts-section`: Auto-fit minmax(400px, 1fr)\n- Max-width: 1400px container\n\n**Time**: ~2 minutes",
+      "fileIds": [
+        "demo-app/frontend/src/styles/dashboard.css"
+      ],
+      "collapsed": false
+    }
+  ],
+  "ungroupedOrder": [],
+  "version": 1,
+  "timestamp": "2026-01-24T18:30:00.000Z"
+}
+```
+
+_Generated by Review Flow Chrome Extension. Copy and paste this comment to share file organization with your team._
+</details>
