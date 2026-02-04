@@ -16,3 +16,23 @@ export const validateRequired = (value: unknown, fieldName: string): void => {
     throw new Error(`${fieldName} is required`);
   }
 };
+
+export const validateUserProfile = (profile: {
+  name: string;
+  email: string;
+}): { valid: boolean; errors: string[] } => {
+  const errors: string[] = [];
+
+  if (!profile.name || profile.name.length < 2) {
+    errors.push('Name must be at least 2 characters');
+  }
+
+  if (!isValidEmail(profile.email)) {
+    errors.push('Invalid email format');
+  }
+
+  return {
+    valid: errors.length === 0,
+    errors,
+  };
+};
