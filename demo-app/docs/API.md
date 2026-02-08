@@ -17,15 +17,15 @@ Returns the health status of the API.
 }
 ```
 
-### Users
+### Accounts
 
-#### Get All Users
+#### Get All Accounts
 
 ```
-GET /api/users
+GET /api/accounts
 ```
 
-Returns a list of all users.
+Returns a list of all accounts.
 
 **Response:**
 ```json
@@ -38,16 +38,16 @@ Returns a list of all users.
 ]
 ```
 
-#### Get User by ID
+#### Get Account by ID
 
 ```
-GET /api/users/:id
+GET /api/accounts/:id
 ```
 
-Returns a single user by ID.
+Returns a single account by ID.
 
 **Parameters:**
-- `id` (string): User ID
+- `id` (string): Account ID
 
 **Response:**
 ```json
@@ -61,6 +61,6 @@ Returns a single user by ID.
 **Error Response:**
 ```json
 {
-  "error": "User not found"
+  "error": "Account not found"
 }
 ```
